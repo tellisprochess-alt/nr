@@ -1,17 +1,23 @@
 # Multi Premoves For Mouse and Keyboard
 Creating unlimited multiple premoves compatible with all Lichess styles of playing (keyboard, mouse, touchscreen)
- 
-> **Note**
->
-> This repository is a fork. It seems like the original owner deleted [their repository](https://github.com/Sentero-esp12/Multi-Premoves-Mouse-Keyboard).
-> Also multi-premove / keyboard extensions are **banned** according to [Lichess TOS](https://lichess.org/page/fair-play).
-> So this is a historical interest.
->
-> However in the long future I may create an extension with non-movement related keyboard shortcuts such as keybindings for
-> auto-berserk-back, berserk, rematch, accept draw, resign, back-to-tournament, etc., if I figure out how.
-> (The old way of sending input to Lichess doesn't work.)
->
-> And it would also display information like the 50-move counter (actually a 100-half-move counter).
+
+## ⚠️ IMPORTANT - PRIVATE USE ONLY
+**This extension now includes comprehensive bypasses for Lichess's event detection system.**
+- This version is for **private use only** and should NOT be published
+- Multi-premove extensions violate [Lichess TOS](https://lichess.org/page/fair-play)
+- Use at your own risk
+
+## 🔧 Latest Updates - isTrusted Bypass Implementation
+This version includes multiple layers of bypasses to make the extension work with current Lichess detection:
+
+### Bypass Features:
+1. **Event Prototype Override** - All events appear as trusted at the browser level
+2. **Lichess Code Modification** - Patches Lichess's round.js to bypass isTrusted checks
+3. **Event Listener Interception** - Wraps all event listeners to force isTrusted=true
+4. **DispatchEvent Override** - Forces all dispatched events to appear trusted
+5. **Multiple Pattern Matching** - Handles various isTrusted check patterns in Lichess code
+
+See [README_BYPASS.md](README_BYPASS.md) for technical details.
 
 # Important:
 - This extension also includes keyboard.
