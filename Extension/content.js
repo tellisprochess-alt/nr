@@ -1,4 +1,50 @@
 
+// Override isTrusted property to always return true
+(function() {
+    'use strict';
+    
+    // Save original Event constructor
+    const OriginalEvent = window.Event;
+    const OriginalMouseEvent = window.MouseEvent;
+    const OriginalKeyboardEvent = window.KeyboardEvent;
+    const OriginalPointerEvent = window.PointerEvent;
+    const OriginalTouchEvent = window.TouchEvent;
+    
+    // Override isTrusted getter for all event types
+    const overrideIsTrusted = (EventConstructor) => {
+        if (!EventConstructor) return;
+        
+        try {
+            Object.defineProperty(EventConstructor.prototype, 'isTrusted', {
+                get: function() {
+                    // Check if this event has a custom data property (from our touch handler)
+                    if (this.data === 'touch-') {
+                        return true;
+                    }
+                    // Check if it has our integrity marker
+                    if (this.integrity === 'ba-4fGr2') {
+                        return true;
+                    }
+                    // For all other cases, return true
+                    return true;
+                },
+                configurable: true,
+                enumerable: true
+            });
+        } catch (e) {
+            console.log('Could not override isTrusted for', EventConstructor.name);
+        }
+    };
+    
+    // Apply overrides to all event types
+    overrideIsTrusted(OriginalEvent);
+    overrideIsTrusted(OriginalMouseEvent);
+    overrideIsTrusted(OriginalKeyboardEvent);
+    overrideIsTrusted(OriginalPointerEvent);
+    overrideIsTrusted(OriginalTouchEvent);
+    
+    console.log('isTrusted bypass installed');
+})();
 
 let workerCode = () => {
     let canvas;
