@@ -2479,11 +2479,18 @@ if (isGame === true) {
             "view": window,
             "bubbles": true,
             "cancelable": false,
-            "clientX": a
-               + objGA.x0,
-            "clientY": b
-               + objGA.y0
+            "clientX": a + objGA.x0,
+            "clientY": b + objGA.y0
          });
+         
+         // Force isTrusted to true
+         try {
+            Object.defineProperty(ev, 'isTrusted', {
+               get: () => true,
+               configurable: false
+            });
+         } catch (e) {}
+         
          objGA.board.dispatchEvent(ev);
       },
       MouseDownEvent: (a, b) => {
@@ -2492,12 +2499,19 @@ if (isGame === true) {
             "view": window,
             "bubbles": false,
             "cancelable": false,
-            "clientX": a
-               + objGA.x0 + patchDistance,
-            "clientY": b
-               + objGA.y0 + patchDistance,
+            "clientX": a + objGA.x0 + patchDistance,
+            "clientY": b + objGA.y0 + patchDistance,
             "integrity": "ba-4fGr2"
          });
+         
+         // Force isTrusted to true
+         try {
+            Object.defineProperty(ev, 'isTrusted', {
+               get: () => true,
+               configurable: false
+            });
+         } catch (e) {}
+         
          objGA.board.dispatchEvent(ev);
       },
       MouseUpEvent: (a, b) => {
@@ -2506,12 +2520,19 @@ if (isGame === true) {
             "view": window,
             "bubbles": false,
             "cancelable": false,
-            "clientX": a
-               + objGA.x0 + patchDistance,
-            "clientY": b
-               + objGA.y0 + patchDistance,
+            "clientX": a + objGA.x0 + patchDistance,
+            "clientY": b + objGA.y0 + patchDistance,
             "integrity": "ba-4fGr2"
          });
+         
+         // Force isTrusted to true
+         try {
+            Object.defineProperty(ev, 'isTrusted', {
+               get: () => true,
+               configurable: false
+            });
+         } catch (e) {}
+         
          objGA.board.dispatchEvent(ev);
       },
       checkIfMoveWasLegal: (pieces, fromX, fromY, toX, toY) => {
