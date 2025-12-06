@@ -19,6 +19,15 @@ This version includes multiple layers of bypasses to make the extension work wit
 
 See [README_BYPASS.md](README_BYPASS.md) for technical details.
 
+### 🧪 Verify Bypass is Working:
+After installing the extension, open a Lichess game and run the verification script:
+1. Open browser console (F12)
+2. Copy and paste the contents of `/Extension/verify_bypass.js`
+3. Press Enter
+4. Review the test results
+
+See [TESTING.md](TESTING.md) for detailed testing procedures.
+
 # Important:
 - This extension also includes keyboard.
 - This extension is experiemental, but should have higher capacities than the previous KB extension. If you see a bug, open a new issue and describe it in detail. 
