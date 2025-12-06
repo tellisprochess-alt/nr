@@ -3,9 +3,10 @@
 (function() {
     'use strict';
     
-    // Store original constructors
+    // Store original constructors and methods
     const OriginalMouseEvent = window.MouseEvent;
     const OriginalKeyboardEvent = window.KeyboardEvent;
+    const OriginalDispatchEvent = EventTarget.prototype.dispatchEvent;
     
     // Create a wrapper that makes events appear trusted
     const createTrustedEvent = (EventConstructor, type, eventInitDict) => {
@@ -35,6 +36,19 @@
         return createTrustedEvent(OriginalKeyboardEvent, type, eventInitDict);
     };
     window.KeyboardEvent.prototype = OriginalKeyboardEvent.prototype;
+    
+    // Override dispatchEvent to force isTrusted on all dispatched events
+    EventTarget.prototype.dispatchEvent = function(event) {
+        if (event && typeof event === 'object') {
+            try {
+                Object.defineProperty(event, 'isTrusted', {
+                    get: () => true,
+                    configurable: true
+                });
+            } catch (e) {}
+        }
+        return OriginalDispatchEvent.call(this, event);
+    };
     
     console.log('Advanced event bypass loaded');
 })();
