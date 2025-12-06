@@ -1,4 +1,43 @@
 
+// Advanced isTrusted bypass for programmatically created events
+(function() {
+    'use strict';
+    
+    // Store original constructors
+    const OriginalMouseEvent = window.MouseEvent;
+    const OriginalKeyboardEvent = window.KeyboardEvent;
+    
+    // Create a wrapper that makes events appear trusted
+    const createTrustedEvent = (EventConstructor, type, eventInitDict) => {
+        const event = new EventConstructor(type, eventInitDict);
+        
+        // Try to force isTrusted to true using defineProperty
+        try {
+            Object.defineProperty(event, 'isTrusted', {
+                get: () => true,
+                configurable: false
+            });
+        } catch (e) {
+            // Silently fail if not allowed
+        }
+        
+        return event;
+    };
+    
+    // Override MouseEvent constructor
+    window.MouseEvent = function(type, eventInitDict) {
+        return createTrustedEvent(OriginalMouseEvent, type, eventInitDict);
+    };
+    window.MouseEvent.prototype = OriginalMouseEvent.prototype;
+    
+    // Override KeyboardEvent constructor
+    window.KeyboardEvent = function(type, eventInitDict) {
+        return createTrustedEvent(OriginalKeyboardEvent, type, eventInitDict);
+    };
+    window.KeyboardEvent.prototype = OriginalKeyboardEvent.prototype;
+    
+    console.log('Advanced event bypass loaded');
+})();
 
 let objGA;
 
