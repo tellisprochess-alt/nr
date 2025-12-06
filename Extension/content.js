@@ -1029,14 +1029,28 @@ const modify = () => {
                 Promise.all(responses.map(res => res.text()))
             ).then(info => {
                 let completed;
+                
+                // Enhanced isTrusted bypass - multiple patterns
+                // Pattern 1: !x.isTrusted
                 let tIndex = info[0].search(/!\w{1}\.isT/);
                 if (tIndex !== -1) {
                     let dIndex = info[0].search(/\.isT/);
                     let numberOfLetters = dIndex - tIndex - 1;
-                    completed = info[0].replace(/!\w\.isT\w{6}/, `(${info[0].substr(tIndex, numberOfLetters + 11)} && (!${info[0].substr(tIndex + 1, numberOfLetters)}.data || ${info[0].substr(tIndex + 1, numberOfLetters)}.data[5] !== '-'))`);
+                    // Replace !x.isTrusted with true (always bypass the check)
+                    completed = info[0].replace(/!\w\.isT\w{6}/g, 'true');
                 } else {
                     completed = info[0];
                 }
+                
+                // Pattern 2: x.isTrusted === true or x.isTrusted !== false
+                completed = completed.replace(/(\w+)\.isTrusted\s*===\s*true/g, 'true');
+                completed = completed.replace(/(\w+)\.isTrusted\s*!==\s*false/g, 'true');
+                
+                // Pattern 3: if(x.isTrusted)
+                completed = completed.replace(/if\s*\(\s*(\w+)\.isTrusted\s*\)/g, 'if(true)');
+                
+                // Pattern 4: x.isTrusted && 
+                completed = completed.replace(/(\w+)\.isTrusted\s*&&/g, 'true &&');
 
                 let stateMatch = completed.match(/const ([a-zA-Z]+) ?= ?([a-zA-Z0-9_]+)\.defaults\(\);/)[0];
                 let localConst = stateMatch.match(/const ([a-zA-Z]+) ?=/)[0].substr(6).replace(/ ?=/, '');
