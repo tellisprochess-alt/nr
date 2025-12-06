@@ -1121,6 +1121,26 @@ const modify = () => {
                 let firstOne = document.createElement('script');
                 let secondOne = document.createElement('script');
                 firstOne.innerHTML = `
+            // Ultimate isTrusted bypass - injected early
+            (function() {
+                const originalAddEventListener = EventTarget.prototype.addEventListener;
+                EventTarget.prototype.addEventListener = function(type, listener, options) {
+                    const wrappedListener = function(event) {
+                        // Override isTrusted for this specific event
+                        if (event && typeof event === 'object') {
+                            try {
+                                Object.defineProperty(event, 'isTrusted', {
+                                    get: () => true,
+                                    configurable: true
+                                });
+                            } catch (e) {}
+                        }
+                        return listener.call(this, event);
+                    };
+                    return originalAddEventListener.call(this, type, wrappedListener, options);
+                };
+            })();
+            
             var globalStateReference;
             var globalBoardReference;
             const moveFromRound = (...args) => {
